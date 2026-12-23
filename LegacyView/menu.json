@@ -1,0 +1,121 @@
+{
+  "menu_id": "legacy_view_options",
+  "parent_menu_id": "blt_options",
+  "title": "lv_title",
+  "description": "lv_desc",
+  "items": [
+    {
+      "type": "slider",
+      "id": "lv_size",
+      "title": "lv_size",
+      "description": "lv_size_desc",
+      "callback": "lv_size",
+      "value": "size",
+      "default_value": 80,
+      "min": 50,
+      "max": 100,
+      "step": 1,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "lv_fov",
+      "title": "lv_fov",
+      "description": "lv_fov_desc",
+      "callback": "lv_fov",
+      "value": "fov",
+      "default_value": 90,
+      "min": 50,
+      "max": 120,
+      "step": 1,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "lv_x",
+      "title": "lv_x",
+      "description": "lv_x_desc",
+      "callback": "lv_x",
+      "value": "x",
+      "default_value": 2.5,
+      "min": -10,
+      "max": 10,
+      "step": 0.5,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "lv_y",
+      "title": "lv_y",
+      "description": "lv_y_desc",
+      "callback": "lv_y",
+      "value": "y",
+      "default_value": 2,
+      "min": -10,
+      "max": 10,
+      "step": 0.5,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "lv_z",
+      "title": "lv_z",
+      "description": "lv_z_desc",
+      "callback": "lv_z",
+      "value": "z",
+      "default_value": -2,
+      "min": -10,
+      "max": 10,
+      "step": 0.5,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "lv_weapon_opacity",
+      "title": "lv_weapon_opacity",
+      "description": "lv_weapon_opacity_desc",
+      "callback": "lv_weapon_opacity",
+      "value": "weapon_opacity",
+      "default_value": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "lv_hands_opacity",
+      "title": "lv_hands_opacity",
+      "description": "lv_hands_opacity_desc",
+      "callback": "lv_hands_opacity",
+      "value": "hands_opacity",
+      "default_value": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "lv_ads_opacity",
+      "title": "lv_ads_opacity",
+      "description": "lv_ads_opacity_desc",
+      "callback": "lv_ads_opacity",
+      "value": "ads_opacity",
+      "default_value": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "show_value": true
+    },
+    {
+      "type": "toggle",
+      "id": "lv_hide_ads",
+      "title": "lv_hide_ads",
+      "description": "lv_hide_ads_desc",
+      "callback": "lv_hide_ads",
+      "value": "hide_ads",
+      "default_value": false
+    }
+  ]
+}

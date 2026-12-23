@@ -1,0 +1,22 @@
+{
+  "lv_title": "Legacy View",
+  "lv_desc": "Position and FOV refresh on stance change. Opacity depends on material support.",
+  "lv_size": "Apparent size (%)",
+  "lv_size_desc": "Lower values move hands and weapon forward together outside ADS.",
+  "lv_fov": "Camera FOV",
+  "lv_fov_desc": "Hip fire only. Aim to restore game zoom.",
+  "lv_x": "Right offset",
+  "lv_x_desc": "Negative moves left.",
+  "lv_y": "Forward offset",
+  "lv_y_desc": "Negative moves closer.",
+  "lv_z": "Up offset",
+  "lv_z_desc": "Negative moves down.",
+  "lv_weapon_opacity": "Weapon opacity (%)",
+  "lv_weapon_opacity_desc": "Zero hides the weapon. Partial transparency is experimental.",
+  "lv_hands_opacity": "Hand opacity (%)",
+  "lv_hands_opacity_desc": "Zero hides arms. Partial transparency is experimental.",
+  "lv_ads_opacity": "ADS opacity cap (%)",
+  "lv_ads_opacity_desc": "Limits both while aiming. May hide your sight.",
+  "lv_hide_ads": "Hide when aiming",
+  "lv_hide_ads_desc": "Hide both while aiming, including sights."
+}
