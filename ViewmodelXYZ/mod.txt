@@ -1,0 +1,8 @@
+{
+ "name":"Viewmodel XYZ","description":"Adjust first-person weapon position and rotation with F7 in a heist or from Mod Options.",
+ "author":"OpenAI","version":"1.2.0","blt_version":2,
+ "hooks":[
+  {"hook_id":"lib/managers/menumanager","script_path":"menu.lua"},
+  {"hook_id":"lib/units/cameras/fpcameraplayerbase","script_path":"camera.lua"}
+ ]
+}

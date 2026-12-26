@@ -5,6 +5,7 @@
 | [Sora’s HUD Reborn](Sora%27s%20HUD%20Reborn/) | Personal HUD, custom pictures, damage numbers and enemy health | [Download the full preview ZIP](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Sora-Studio-Native-Full.zip) |
 | [Frostline](Frostline/) | Glove and sleeve editor | [Installation and F6 controls](Frostline/README.txt) |
 | [Legacy View](LegacyView/) | Configurable first-person view | [Installation and settings](LegacyView/README.txt) |
+| [Viewmodel XYZ](ViewmodelXYZ/) | Live position and rotation sliders | [Download v1.2.0](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/ViewmodelXYZ-1.2.0.zip) |
 
 ## Sora’s HUD Studio preview
 
@@ -15,3 +16,11 @@ Open **Sora HUD Control Panel → HUD Options** to move your player card or show
 **Testing status** — An earlier build crashed on the renderer thread during heist loading. This preview uses the existing HUD by default. Leave independent sizing off for the first heist. In-game stability is unverified.
 
 Based on Sora’s HUD Reborn by Nepgearsy. [Original MIT license](Sora%27s%20HUD%20Reborn/LICENSE)
+
+## Viewmodel XYZ
+
+With SuperBLT installed, extract the ViewmodelXYZ folder into `PAYDAY 2/mods/`. Press **F7** in a safe spot during a heist. Drag a slider to preview changes, release at either end to expand its range, or scroll for 0.1 steps. **Done** saves and closes the panel.
+
+Tested in simulation only. Legacy View can also adjust weapon position, so try one at a time. [Controls and installation](ViewmodelXYZ/README.txt)
+
+![Editor layout preview with sample settings](ViewmodelXYZ-preview.svg)

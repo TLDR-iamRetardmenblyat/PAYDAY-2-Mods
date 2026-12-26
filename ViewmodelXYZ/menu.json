@@ -1,0 +1,106 @@
+{
+  "menu_id": "vmxyz_menu",
+  "parent_menu_id": "blt_options",
+  "title": "vmxyz_title",
+  "description": "vmxyz_help",
+  "items": [
+    {
+      "type": "slider",
+      "id": "vmxyz_x",
+      "title": "vmxyz_x",
+      "description": "vmxyz_x_help",
+      "callback": "vmxyz_change_x",
+      "value": "x",
+      "default_value": 0,
+      "min": -10,
+      "max": 10,
+      "step": 0.1,
+      "show_value": true,
+      "display_precision": 1
+    },
+    {
+      "type": "slider",
+      "id": "vmxyz_y",
+      "title": "vmxyz_y",
+      "description": "vmxyz_y_help",
+      "callback": "vmxyz_change_y",
+      "value": "y",
+      "default_value": 0,
+      "min": -10,
+      "max": 10,
+      "step": 0.1,
+      "show_value": true,
+      "display_precision": 1
+    },
+    {
+      "type": "slider",
+      "id": "vmxyz_z",
+      "title": "vmxyz_z",
+      "description": "vmxyz_z_help",
+      "callback": "vmxyz_change_z",
+      "value": "z",
+      "default_value": 0,
+      "min": -10,
+      "max": 10,
+      "step": 0.1,
+      "show_value": true,
+      "display_precision": 1
+    },
+    {
+      "type": "slider",
+      "id": "vmxyz_pitch",
+      "title": "vmxyz_pitch",
+      "description": "vmxyz_pitch_help",
+      "callback": "vmxyz_change_pitch",
+      "value": "pitch",
+      "default_value": 0,
+      "min": -45,
+      "max": 45,
+      "step": 0.1,
+      "show_value": true,
+      "display_precision": 1
+    },
+    {
+      "type": "slider",
+      "id": "vmxyz_yaw",
+      "title": "vmxyz_yaw",
+      "description": "vmxyz_yaw_help",
+      "callback": "vmxyz_change_yaw",
+      "value": "yaw",
+      "default_value": 0,
+      "min": -45,
+      "max": 45,
+      "step": 0.1,
+      "show_value": true,
+      "display_precision": 1
+    },
+    {
+      "type": "slider",
+      "id": "vmxyz_roll",
+      "title": "vmxyz_roll",
+      "description": "vmxyz_roll_help",
+      "callback": "vmxyz_change_roll",
+      "value": "roll",
+      "default_value": 0,
+      "min": -45,
+      "max": 45,
+      "step": 0.1,
+      "show_value": true,
+      "display_precision": 1
+    },
+    {
+      "type": "button",
+      "id": "vmxyz_expand",
+      "title": "vmxyz_expand",
+      "description": "vmxyz_expand_help",
+      "callback": "vmxyz_expand_all"
+    },
+    {
+      "type": "button",
+      "id": "vmxyz_reset",
+      "title": "vmxyz_reset",
+      "description": "vmxyz_reset_help",
+      "callback": "vmxyz_reset_all"
+    }
+  ]
+}
