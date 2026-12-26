@@ -1,0 +1,398 @@
+<mod name="Sora HUD Reborn" author="Sora" core_class="Core.lua" min_lib_ver="3.34" global_key="NepgearsyHUDReborn" color="Color(0.63, 0.58, 0.95)" image="NepgearsyHUDReborn/ModIcon">
+    <Classes directory="Classes">
+        <class file="NepHudMenu.lua"/>
+        <class file="SoraHUDChangelog.lua"/>
+    </Classes>
+
+    <AssetUpdates id="22152" version="3.0.0" provider="modworkshop" use_local_dir="true" use_local_path="true"/>
+
+    <Hooks directory="Hooks">
+        <hook file="Setup.lua" source_file="lib/setups/setup"/>
+
+        <hook file="ChatManager.lua" source_file="lib/managers/chatmanager"/>
+        <hook file="MissionBriefingGUI.lua" source_file="lib/managers/menu/missionbriefinggui"/>
+        <hook file="PlayerManager.lua" source_file="lib/managers/playermanager"/>
+        <hook file="ConnectionNetworkHandler.lua" source_file="lib/network/base/handlers/connectionnetworkhandler"/>
+        <hook file="PlatformManager.lua" source_file="lib/managers/platformmanager"/>
+        <hook file="ContractBoxGui.lua" source_file="lib/managers/menu/contractboxgui"/>
+        
+
+        <hook file="HUD/HUDManagerPD2.lua" source_file="lib/managers/hudmanagerpd2"/>
+        <hook file="HUD/HUDManagerPD2.lua" source_file="lib/units/beings/player/playerdamage"/>
+        <hook file="HUD/HUDManagerPD2.lua" source_file="core/lib/managers/coreguidatamanager"/>
+
+        <hook file="HUD/HUDMoney.lua" source_file="lib/managers/hudmanagerpd2"/>
+        <hook file="HUD/HUDMoney.lua" source_file="lib/managers/moneymanager"/>
+
+        <hook file="HUD/HUDMissionBriefing.lua" source_file="lib/managers/hud/hudmissionbriefing"/>
+        <hook file="HUD/HUDBlackScreen.lua" source_file="lib/managers/hud/hudblackscreen"/>
+        <hook file="HUD/HUDObjectives.lua" source_file="lib/managers/hud/hudobjectives"/>
+        <hook file="HUD/HUDHeistTimer.lua" source_file="lib/managers/hud/hudheisttimer"/>
+        <hook file="HUD/GroupAIStateBase.lua" source_file="lib/managers/group_ai_states/groupaistatebase"/>
+        <hook file="HUD/HUDChat.lua" source_file="lib/managers/hud/hudchat"/>
+        <hook file="HUD/HUDTeammate.lua" source_file="lib/managers/hud/hudteammate"/>
+        <hook file="HUD/HUDHint.lua" source_file="lib/managers/hud/hudhint"/>
+        <hook file="HUD/HUDPresenter.lua" source_file="lib/managers/hud/hudpresenter"/>
+        <hook file="HUD/HUDInteraction.lua" source_file="lib/managers/hud/hudinteraction"/>
+        <hook file="HUD/HUDStamina.lua" source_file="lib/managers/hudmanagerpd2"/>
+
+        <hook file="HUD/HUDMinimap.lua" source_file="lib/managers/hudmanagerpd2"/>
+        <hook file="HUD/HUDMinimap.lua" source_file="lib/managers/criminalsmanager"/>
+        <hook file="HUD/HUDMinimap.lua" source_file="lib/units/beings/player/huskplayermovement"/>
+        <hook file="HUD/HUDMinimap.lua" source_file="lib/units/enemies/cop/copbase"/>
+        <hook file="HUD/HUDMinimap.lua" source_file="lib/units/contourext"/>
+        <hook file="HUD/HUDMinimap.lua" source_file="lib/managers/hudmanager"/>
+        <hook file="HUD/PersonalCombat.lua" source_file="lib/managers/hudmanagerpd2"/>
+        <hook file="HUD/PersonalCombat.lua" source_file="lib/units/enemies/cop/copdamage"/>
+    </Hooks>
+
+    <Options name="Options" auto_load="true" auto_build_menu="false">
+        <options>
+            <option type="number" default_value="1" name="ForcedLocalization"/>
+
+            <option type="number" default_value="2" name="AssaultBarFont"/>
+            <option type="number" default_value="2" name="PlayerNameFont"/>
+            <option type="number" default_value="2" name="InteractionFont"/>
+            <option type="number" default_value="1" name="TeammatePanelStyle"/>
+            <option type="bool" default_value="true" name="PersonalDamage"/>
+            <option type="bool" default_value="true" name="PersonalHitDetails"/>
+            <option type="bool" default_value="true" name="PersonalTargetHP"/>
+            <option type="bool" default_value="true" name="PersonalDistance"/>
+            <option type="number" min="0" max="100" default_value="100" name="MyPanelX"/>
+            <option type="number" min="0" max="100" default_value="100" name="MyPanelY"/>
+            <option type="bool" default_value="false" name="IndependentCardScale"/>
+            <option type="number" min="50" max="200" default_value="100" name="MyPanelSize"/>
+            <option type="bool" default_value="false" name="MyPicture"/>
+            <option type="number" default_value="1" name="AIAllyDisplay"/>
+            <option type="number" default_value="1" name="HumanAllyDisplay"/>
+            <option type="bool" default_value="true" name="EnableMinimap"/>
+            <option type="bool" default_value="false" name="MinimapForce"/>
+            <option type="number" min="150" max="200" default_value="150" name="MinimapSize"/>
+            <option type="number" min="0.25" max="1" step="0.01" default_value="1" name="MinimapZoom"/>
+            <option type="bool" default_value="true" name="ActivateMoneyHUD"/>
+            <option type="bool" default_value="true" name="EnableTrackers"/>
+            <option type="bool" default_value="false" name="EnableCopTracker"/>
+            <option type="number" min="0.1" max="2" default_value="1" name="AssaultTrackersScale"/>
+            <option type="number" min="0.1" max="2" default_value="1" name="AssaultScale"/>
+            <option type="number" default_value="1" name="HealthStyle"/>
+            <option type="number" default_value="1" name="StatusNumberType"/>
+            <option type="bool" default_value="true" name="EnablePlayerLevel"/>
+            <option type="bool" default_value="true" name="EnableSteamAvatars"/>
+            <option type="bool" default_value="true" name="EnableDownCounter"/>
+            <option type="bool" default_value="false" name="EnableRealAmmo"/>
+            <option type="bool" default_value="true" name="EnableInteraction"/>
+            <option type="bool" default_value="true" name="ActivateStaminaBar"/>
+            <option type="bool" default_value="true" name="EnableHPSMeter"/>
+            <option type="number" min="0.1" max="10" default_value="1" name="HPSRefreshRate"/>
+            <option type="bool" default_value="true" name="ShowHPSCurrent"/>
+            <option type="number" min="1" max="10" default_value="5" name="CurrentHPSTimeout"/>
+            <option type="bool" default_value="true" name="ShowHPSTotal"/>
+            <option type="bool" default_value="false" name="ColorWithSkinPanels"/>
+            <option type="bool" default_value="true" name="EnableSteamAvatarsInChat"/>
+            <option type="number" min="0.1" max="1.5" default_value="0.8" name="Scale"/>
+            <option type="number" min="0.1" max="1" default_value="0.95" name="Spacing"/>
+
+            <option type="bool" default_value="true" name="EnableSteamAvatarsInLobby"/>
+            <option type="bool" default_value="true" name="EnableHorizontalLoadout"/>
+            <option type="bool" default_value="true" name="HorizontalPerkDeck"/>
+            <option type="bool" default_value="true" name="EnableStarring"/>
+            <option type="number" default_value="1" name="StarringColor"/>
+            <option type="text" default_value="" name="StarringText"/>
+            <option type="bool" default_value="true" name="ShowMapStarring"/>
+            <option type="bool" default_value="false" name="ShowMapTexture"/>
+
+            <option type="text" default_value="Color(0, 0, 0)" name="SoraCPColor"/>
+            <option type="text" default_value="Color(0, 1, 0)" name="SoraCPBorderColor"/>
+            <option type="number" default_value="2" name="HealthColor"/>
+            <option type="number" default_value="1" name="ShieldColor"/>
+            <option type="text" default_value="Color(1, 1, 1)" name="SoraObjectiveColor"/>
+            <option type="text" default_value="Color(1, 1, 1)" name="SoraInteractionColor"/>
+            <option type="text" default_value="Color(1, 1, 0)" name="SoraAssaultBarColor"/>
+            <option type="text" default_value="Color(0, 1, 0)" name="SoraSurvivedBarColor"/>
+            <option type="text" default_value="Color(1, 1, 1)" name="SoraStealthBarColor"/>
+            <option type="text" default_value="Color(1, 0, 0)" name="SoraPONRBarColor"/>
+            <option type="text" default_value="Color(1, 0.66, 0)" name="SoraWintersBarColor"/>
+            <option type="text" default_value="Color(0.76, 0.99, 0.59)" name="SoraPeerOneColor"/>
+            <option type="text" default_value="Color(0.47, 0.71, 0.8)" name="SoraPeerTwoColor"/>
+            <option type="text" default_value="Color(0.7, 0.4, 0.34)" name="SoraPeerThreeColor"/>
+            <option type="text" default_value="Color(0.8, 0.63, 0.4)" name="SoraPeerFourColor"/>
+            <option type="text" default_value="Color(0.2, 0.8, 1)" name="SoraAIColor"/>
+            <option type="text" default_value="Color(1, 1, 1)" name="StaminaBarColor"/>
+            <option type="text" default_value="Color(1, 0, 0)" name="LowStaminaBarColor"/>
+
+            <option type="number" default_value="1" name="TeammateSkin"/>
+
+            <option type="bool" default_value="true" name="UseDiscordRichPresence"/>
+            <option type="number" default_value="1" name="DiscordRichPresenceType"/>
+            <option type="number" default_value="2" name="DiscordRichPresenceLargeImageType"/>
+            <option type="bool" default_value="false" name="DRPAllowTimeElapsed"/>
+            <option type="bool" default_value="true" name="DiscordUsername"/>
+            <option type="text" default_value="" name="DiscordUsernameCustom"/>
+            <option type="text" default_value="" name="DiscordRichPresenceCustom"/>
+            
+            <!--
+            <option type="bool" default_value="true" name="ActivateAssaultBanner"/>
+            <option type="bool" default_value="true" name="ActivateTeammatePanels"/>
+            -->
+        </options>
+    </Options>
+
+    <AddFiles directory="Assets">
+        <png path="NepgearsyHUDReborn/ModIcon"/>
+
+        <font path="fonts/font_pdth" load="true"/>
+        <texture path="fonts/font_pdth" load="true"/>
+
+        <texture path="NepgearsyHUDReborn/Menu/BGColor"/>
+        <texture path="NepgearsyHUDReborn/Menu/EnableBackground"/>
+        <texture path="NepgearsyHUDReborn/Menu/DisableBackground"/>
+        <texture path="NepgearsyHUDReborn/Menu/MWSProfile"/>
+        <texture path="NepgearsyHUDReborn/Menu/Discord"/>
+        <texture path="NepgearsyHUDReborn/Menu/DiscordRichPresence"/>
+
+        <texture path="NepgearsyHUDReborn/Menu/MenuBackgrounds/SoraHudReborn"/>
+
+        <texture path="NepgearsyHUDReborn/Menu/Versions/300"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/270"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/261"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/260"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/250"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/240"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/232"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/231"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/230"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/220"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/210"/>
+        <texture path="NepgearsyHUDReborn/Menu/Versions/200"/>
+
+        <texture path="NepgearsyHUDReborn/HUD/AssaultBar"/>
+        <texture path="NepgearsyHUDReborn/HUD/AssaultBarUnder"/>
+        <texture path="NepgearsyHUDReborn/HUD/AssaultBarReversed"/>
+        <texture path="NepgearsyHUDReborn/HUD/DownCounterIcon"/>
+        <texture path="NepgearsyHUDReborn/HUD/DownCounterIconHeartOnly"/>
+        <texture path="NepgearsyHUDReborn/HUD/PlayerPlateSeparator"/>
+        <texture path="NepgearsyHUDReborn/HUD/Thund"/>
+        <texture path="NepgearsyHUDReborn/HUD/Skull"/>
+        <texture path="NepgearsyHUDReborn/HUD/TimeR"/>
+        <texture path="NepgearsyHUDReborn/HUD/ChatBG"/>
+        <texture path="NepgearsyHUDReborn/HUD/ChatBackground"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthBG"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthShadow"/>
+        <texture path="NepgearsyHUDReborn/HUD/Health"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthGreen"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthRed"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthOrange"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthYellow"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthCyan"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthBlueOcean"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthBlue"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthPurple"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthFushia"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthPink"/>
+        <texture path="NepgearsyHUDReborn/HUD/HealthRedFushia"/>
+        <texture path="NepgearsyHUDReborn/HUD/Shield"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldGreen"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldRed"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldOrange"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldYellow"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldCyan"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldBlueOcean"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldBlue"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldPurple"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldFushia"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldPink"/>
+        <texture path="NepgearsyHUDReborn/HUD/ShieldRedFushia"/>
+        <texture path="NepgearsyHUDReborn/HUD/AI"/>
+        <texture path="NepgearsyHUDReborn/HUD/Teammate"/>
+        <texture path="NepgearsyHUDReborn/HUD/Personal" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateThin"/>
+        <texture path="NepgearsyHUDReborn/HUD/CivilianKilled"/>
+        <texture path="NepgearsyHUDReborn/HUD/SystemMessageIcon"/>
+        <texture path="NepgearsyHUDReborn/HUD/ObjectiveSquare"/>
+        <texture path="NepgearsyHUDReborn/HUD/ObjectiveNotificationIcon"/>
+        <texture path="NepgearsyHUDReborn/HUD/Cop"/>
+        <texture path="NepgearsyHUDReborn/HUD/PlayerNameBG"/>
+        <texture path="NepgearsyHUDReborn/HUD/InteractionBarContour"/>
+        <texture path="NepgearsyHUDReborn/HUD/InteractionBarEmpty"/>
+        <texture path="NepgearsyHUDReborn/HUD/InteractionBarProgress"/>
+        <texture path="NepgearsyHUDReborn/HUD/SpecialEquipmentBG"/>
+        <texture path="NepgearsyHUDReborn/HUD/StaminaBG"/>
+        <texture path="NepgearsyHUDReborn/HUD/StaminaFill"/>
+        <texture path="NepgearsyHUDReborn/HUD/StaminaBorder"/>
+        <texture path="NepgearsyHUDReborn/HUD/StaminaIcon"/>
+
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/orange_heart_1" load="true" />
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/orange_heart_2" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/nepgear_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/nepgear_uni_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/nepgear_neptune_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/neptune_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/maid_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/rom_ram_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/histoire_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/5pb_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/hdn/blanc_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/suguri/suguri_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/suguri/sora_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/suguri/sugu_hime" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/suguri/sugu_2" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/suguri/sora_m_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/defaults/golden_frame" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/defaults/no_frame" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/defaults/rainbow" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/defaults/rounded_default" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_2" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_3" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_4" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_5" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_6" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_7" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_8" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_9" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_10" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_11" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/other/eclipse_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/other/owo_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/custom/your_texture" load="true" />
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/other/miku_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/other/shovi_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/tamamo" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/astolfo" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/chibi_sydney" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/breaking_news" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Aigis" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Akihiko_Sanada" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Chidori_Yoshino" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Elizabeth" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Fuuka_Yamagishi" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Jin_Shirato" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Junpei_Iori" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Ken_Amada" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Koromaru" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Minato_Arisato" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Mitsuru_Kirijo" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Shinjiro_Aragaki" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Takaya_Sakagi" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Yukari_Takeba" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Minako_Arisato" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/clair/Minato_Shadow" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/suguri/sora_2" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/dallas" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/wolf" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/houston" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/chains" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/jw" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/hoxton" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/clover" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/dragan" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/jacket" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/bonnie" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/sokol" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/jiro" load="true" />
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/bodhi" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/jimmy" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/sydney" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/rust" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/sangres" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/scarface" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/duke" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/pd2/joy" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/aniheat" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/cs_office" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/csd2smile" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/florence" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/gacha" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/jazz" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/madshorty" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/majimasnakeskin" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/neondeath" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/outage" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/tagwink" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/tamamo_redux" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/youmu_gun" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/416" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/artoria" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/doge" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/idw" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/jeanne" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/mp7" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/nero" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/vector" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/torkoal/vector_ii" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/other/nz75" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/plush/plush_sora" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/other/magician" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/other/miko" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/defaults/TeammateBorder" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Phillia_Salis_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Phillia_Salis_2" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Phillia_Salis_3" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Yume__Laura" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Cheetahman" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Signalize" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Behemoth" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Sakuraba_Laura_1" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Sakuraba_Laura_2" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/kruiser/Sakuraba_Laura_3" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/community/joltin" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/community/corey" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/community/twinkle" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/earthchan/earth_chan" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/earthchan/kinmoza_alice" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/earthchan/kinmoza_aya" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/earthchan/kinmoza_karen" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/earthchan/kinmoza_shinobu" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/earthchan/kinmoza_yoko" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/earthchan/mc_dirt" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/earthchan/sans" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/earthchan/winxp_bliss" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/community/whyyoubooingme" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/paimon" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/lumineaether" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/venti" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/zhongli" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/ei" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/nahida" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/furina" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/diona" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/razor" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/klee" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/eula" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/hutao" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/itto" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/kazuha" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/nilou" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/genshin/xiao" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/starrail/pom" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/starrail/march" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/starrail/asta" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/starrail/bronya" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/starrail/clara" load="true"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkins/starrail/kafka" load="true"/>
+
+        <texture path="NepgearsyHUDReborn/HUD/WideTeammateSkins/default"/>
+        <texture path="NepgearsyHUDReborn/HUD/WideTeammateSkins/default_bot"/>
+        <texture path="NepgearsyHUDReborn/HUD/WideTeammateSkins/hdn/orange_heart"/>
+        <texture path="NepgearsyHUDReborn/HUD/WideTeammateSkins/plush/plush_3"/>
+        <texture path="NepgearsyHUDReborn/HUD/WideTeammateSkins/suguri/sora"/>
+
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/default"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/community"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/suguri"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/hdn"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/pd2"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/persona"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/plush"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/other"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/kiniro"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/genshin"/>
+        <texture path="NepgearsyHUDReborn/HUD/TeammateSkinsCategories/starrail"/>
+
+        <texture path="NepgearsyHUDReborn/Minimap/kenaz_loc_b_df"/>
+        <texture path="NepgearsyHUDReborn/Minimap/mus_1"/>
+        <texture path="NepgearsyHUDReborn/Minimap/mus_2"/>
+        <texture path="NepgearsyHUDReborn/Minimap/mus_3"/>
+        <texture path="NepgearsyHUDReborn/Minimap/shadow_raid_5"/>
+    </AddFiles>
+</mod>

@@ -1,0 +1,11 @@
+With PAYDAY 2 closed, extract the entire mod folder to PAYDAY 2/mods.
+Keep a backup of any old custom files before replacing the previous folder.
+Open Sora Picture Maker.pyw with Python on Windows or Sora Picture Maker.py with Python on Linux.
+Requires Python 3.9+ with Tk. If Pillow is missing the app offers to install it using pip.
+Choose a picture. Zoom and move the crop, then Save to HUD.
+Start the game and turn on Use my custom HUD picture in Sora HUD Control Panel > HUD Options.
+Switch it off to use the normal skin. To restore the last image with the game closed,
+copy Assets/NepgearsyHUDReborn/HUD/Personal.texture.bak over Personal.texture.
+My HUD Horizontal ranges from left (0) to right (100).
+My HUD Vertical ranges from top (0) to bottom (100).
+Only the personal player card moves. The combat overlay and team panels stay in place.
