@@ -2,7 +2,7 @@
 
 | Mod | Features | Getting started |
 | --- | --- | --- |
-| [Sora’s HUD Reborn](Sora%27s%20HUD%20Reborn/) | Personal HUD, custom pictures, damage numbers and enemy health | [Download the full preview ZIP](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/releases/download/sora-studio-native-1/Sora-Studio-Native-Full.zip) |
+| [Sora’s HUD Reborn](Sora%27s%20HUD%20Reborn/) | Personal HUD, custom pictures, damage numbers and enemy health | [Download the full preview ZIP](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Sora-Studio-Native-Full.zip) |
 | [Frostline](Frostline/) | Glove and sleeve editor | [Installation and F6 controls](Frostline/README.txt) |
 | [Legacy View](LegacyView/) | Configurable first-person view | [Installation and settings](LegacyView/README.txt) |
 
