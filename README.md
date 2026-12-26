@@ -3,6 +3,7 @@
 | Mod | Features | Getting started |
 | --- | --- | --- |
 | [Sora’s HUD Reborn](Sora%27s%20HUD%20Reborn/) | Personal HUD, custom pictures, damage numbers and enemy health | [Download the full preview ZIP](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Sora-Studio-Native-Full.zip) |
+| [Frostline AIO](#frostline-aio) | Fixed wireframe gloves and sleeves | [Download v2.8.0](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Frostline-AIO-2.8.0.zip) |
 | [Frostline](Frostline/) | Glove and sleeve editor | [Installation and F6 controls](Frostline/README.txt) |
 | [Legacy View](LegacyView/) | Configurable first-person view | [Installation and settings](LegacyView/README.txt) |
 | [Viewmodel XYZ](ViewmodelXYZ/) | Live position and rotation sliders | [Download v1.2.0](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/ViewmodelXYZ-1.2.0.zip) |
@@ -24,3 +25,9 @@ With SuperBLT installed, extract the ViewmodelXYZ folder into `PAYDAY 2/mods/`. 
 Tested in simulation only. Legacy View can also adjust weapon position, so try one at a time. [Controls and installation](ViewmodelXYZ/README.txt)
 
 ![Editor layout preview with sample settings](ViewmodelXYZ-preview.svg)
+
+## Frostline AIO
+
+This experimental SuperBLT build swaps your first-person gloves and sleeves to a fixed Biker Red and Cybertrench wireframe. It leaves your inventory selections unchanged. Tested in simulation only.
+
+Close PAYDAY 2 and move any existing `mods/Frostline`, `mods/FrostlineScan` and `assets/mod_overrides/FrostlineWire` folders outside the game. Merge both `assets` and `mods` from the ZIP into the PAYDAY 2 folder. Press **F6** in a heist. Choose **Original** to restore one slot or press **End** with the editor open to reset both.
