@@ -1,7 +1,7 @@
 if IS_VR then return end
 local dir=ModPath
 local labels={"Gloves","Arms / sleeves"}
-local names={"Original","Color"}
+local names={"Original","Color","Wireframe","Carbon"}
 local colors={"FFFFFF","BE9449","8B3741","98DBFF","C7A6FF","262534","95E46A","FF695C"}
 local settings={}
 local function reset(i) settings[i]={1,255,255,255,0,0} end
@@ -17,9 +17,9 @@ end
 for i=1,2 do
     reset(i)
     local line=lines[legacy and (i==1 and 3 or 5) or i] or ""
-    local mode,r,g,b=line:match("^([12]) (%d+) (%d+) (%d+)")
+    local mode,r,g,b=line:match("^([1-4]) (%d+) (%d+) (%d+)")
     local fade,h=line:match("^%d+ %d+ %d+ %d+ (%d+) ([01])$")
-    if mode then settings[i]={tonumber(mode),math.min(255,tonumber(r)),math.min(255,tonumber(g)),math.min(255,tonumber(b)),math.min(100,tonumber(fade) or 0),tonumber(h) or 0} end
+    if mode then settings[i]={tonumber(mode),math.min(255,tonumber(r)),math.min(255,tonumber(g)),math.min(255,tonumber(b)),0,(fade=="100" and 0 or tonumber(h)) or 0} end
 end
 local function save()
     local out=io.open(file,"w")
@@ -41,60 +41,170 @@ local made={}
 local function word(n)
     return string.char(n%256,math.floor(n/256)%256,math.floor(n/65536)%256,math.floor(n/16777216)%256)
 end
-local function paint(style)
+-- One periodic tile per finish. Average each mip once and reuse across colors.
+local tiles={}
+local function pattern(mode)
+    if tiles[mode] then return tiles[mode] end
+    local levels,base={},{}
+    for y=0,31 do for x=0,31 do
+        local k
+        if mode=="3" then
+            local function edge(n)
+                local d=n%32
+                return math.min(d,32-d)
+            end
+            local d=math.min(edge(y),edge(x+y)*0.7071,edge(x-y)*0.7071)
+            k=math.max(0,math.min(1,1.52-d))
+        else
+            local u,v=(x+y)%32,(x-y)%32
+            if (math.floor(u/8)-math.floor(v/8))%4<2 then u,v=v,u end
+            k=0.18+0.62*math.sin(math.pi*((u%8)+0.5)/8)*(0.58+0.42*math.cos(math.pi*(v%16)/16))
+                +0.08*(u%2)
+        end
+        base[#base+1]=k
+    end end
+    levels[32]=base
+    local n=32
+    while n>1 do
+        local small={}
+        for y=0,n-1,2 do for x=0,n-1,2 do
+            local i=y*n+x+1
+            small[#small+1]=(base[i]+base[i+1]+base[i+n]+base[i+n+1])/4
+        end end
+        n=n/2
+        levels[n]=small
+        base=small
+    end
+    tiles[mode]=levels
+    return levels
+end
+local function paint(mode,rgba)
+    local style=mode.."_"..rgba
     local tex="@frostline/rgb_"..style
     if made[style] then return tex end
-    local r,g,b,alpha=style:match("^(%d+)_(%d+)_(%d+)_(%d+)$")
+    local r,g,b,alpha=rgba:match("^(%d+)_(%d+)_(%d+)_(%d+)$")
+    r,g,b,alpha=tonumber(r),tonumber(g),tonumber(b),tonumber(alpha)
     local buf={"DDS "}
-    for _,v in ipairs({124,4111,64,64,256,0,0,0,0,0,0,0,0,0,0,0,0,0,32,65,0,32,16711680,65280,255,4278190080,4096,0,0,0,0}) do
-        buf[#buf+1]=word(v)
+    local size=mode=="2" and 1 or 256
+    local mips=size==1 and 1 or 9
+    for _,v in ipairs({124,135183,size,size,size*4,0,mips,0,0,0,0,0,0,0,0,0,0,0,32,65,0,32,16711680,65280,255,4278190080,
+        size==1 and 4096 or 4198408,0,0,0,0}) do buf[#buf+1]=word(v) end
+    local levels=size==1 and {[1]={1}} or pattern(mode=="mask" and "3" or mode)
+    for level=1,mips do
+        local side=math.max(1,size/8)
+        local tile=levels[side]
+        local rows={}
+        for y=0,side-1 do
+            local row={}
+            for x=1,side do
+                local k=tile[y*side+x]
+                if mode=="3" then
+                    row[x]=string.char(b,g,r,math.floor(alpha*k+0.5))
+                elseif mode=="mask" then
+                    local v=math.floor(255*k+0.5)
+                    row[x]=string.char(v,v,v,v)
+                else
+                    row[x]=string.char(math.floor(b*k+0.5),math.floor(g*k+0.5),math.floor(r*k+0.5),alpha)
+                end
+            end
+            rows[y+1]=string.rep(table.concat(row),size/side)
+        end
+        buf[#buf+1]=string.rep(table.concat(rows),size/side)
+        size=size/2
     end
-    buf[#buf+1]=string.rep(string.char(tonumber(b),tonumber(g),tonumber(r),tonumber(alpha)),4096)
     local path=dir.."rgb_"..style..".dds"
     local out=assert(io.open(path,"wb"));assert(out:write(table.concat(buf)));out:close()
     DB:create_entry(Idstring("texture"),Idstring(tex),path)
     made[style]=true
     return tex
 end
+-- Only reuse a cutout variant if its other shader features match.
+local function slot(m,name)
+    for _,v in ipairs(m) do if v._meta==name then return v end end
+end
+local function signature(rt)
+    local features={}
+    for token in rt:gmatch("[^:]+") do
+        if token~="opacity_texture" then features[#features+1]=token end
+    end
+    table.sort(features)
+    return table.concat(features,":")
+end
+local variants={}
+local scanned=false
+local function remember(data)
+    for _,m in ipairs(data) do
+        local rt=(m.render_template or ""):lower()
+        if rt:match("^generic:") and rt:find(":opacity_texture") and slot(m,"opacity_texture") and slot(m,"diffuse_texture") then
+            variants[signature(rt)]=m
+        end
+    end
+end
+local function variant(rt)
+    if not scanned and not variants[signature(rt)] then
+        scanned=true
+        for _,path in ipairs({
+            "units/payday2/characters/civ_female_casual_4/civ_female_casual_4",
+            "units/payday2/characters/civ_female_bikini_1/civ_female_bikini_1",
+            "units/pd2_dlc_max/characters/npc_criminals_max/mtr_criminal_max"
+        }) do
+            local ok,d=pcall(read,Idstring(path))
+            if ok and d then remember(d) end
+        end
+    end
+    return variants[signature(rt)]
+end
+local function wire(m,rgb)
+    local rt=(m.render_template or ""):lower()
+    local df=slot(m,"diffuse_texture")
+    local op=slot(m,"opacity_texture")
+    if not df then return false end
+    local blended=rt:match("^opacity:")
+    local nativeMask=rt:find(":opacity_texture",1,true)
+    if not op and nativeMask then
+        op={_meta="opacity_texture"}
+        m[#m+1]=op
+    elseif not op and not blended then
+        local src=variant(rt)
+        if not src then return false end
+        m.render_template=src.render_template
+        op={_meta="opacity_texture"}
+        m[#m+1]=op
+    end
+    if op then op.file=paint("mask","255_255_255_255") end
+    df.file=paint("3",rgb.."_255")
+    return true
+end
 local function build(id,style)
     local key=tostring(id:key()).."_"..style
     if cache[key] then return unpack(cache[key]) end
     local data=read(id)
-    if not data then return end
-    local mode,rgb,t=style:match("^(%d):([%d_]+):(%d+)$")
-    local fraction=1-tonumber(t)/100
+    if not data then return nil,1 end
+    local mode,rgb=style:match("^(%d):([%d_]+)$")
     local changed,miss=false,0
+    local details={}
+    if mode=="3" then remember(data) end
     for _,m in ipairs(data) do
         if m.name and not m.name:lower():find("shadow") then
-            local adjusted=false
-            if fraction<1 then
+            if mode=="3" then
+                local before=m.render_template or "unknown"
+                local ok=wire(m,rgb)
+                if ok then changed=true else miss=miss+1 end
+                details[#details+1]=m.name.." / "..before.." / "..(ok and "wire "..tostring(m.render_template) or "unsupported")
+
+            else
                 for _,v in ipairs(m) do
-                    local n=(v.name or ""):lower()
-                    if v._meta=="variable" and v.type=="scalar" and tonumber(v.value)
-                        and (n=="opacity" or n=="opacity_multiplier" or n=="alpha") then
-                        v.value=tostring(tonumber(v.value)*fraction)
-                        changed,adjusted=true,true
-                        break
-                    end
-                end
-            end
-            local surface=false
-            for _,v in ipairs(m) do
-                if v._meta=="diffuse_texture" or v._meta=="diffuse_layer1_texture" or v._meta=="diffuse_layer2_texture" then
-                    surface=true
-                    if mode=="2" then
-                        local alpha=255
-                        if fraction<1 and not adjusted and (m.render_template or ""):lower():match("^opacity:") and v._meta=="diffuse_texture" then
-                            alpha=math.floor(255*fraction+0.5)
-                            adjusted=true
-                        end
-                        v.file=paint(rgb.."_"..alpha)
+                    if v._meta=="diffuse_texture" or v._meta=="diffuse_layer1_texture" or v._meta=="diffuse_layer2_texture" then
+                        v.file=paint(mode,rgb.."_255")
                         changed=true
                     end
                 end
             end
-            if fraction<1 and surface and not adjusted then miss=miss+1 end
         end
+    end
+    if mode=="3" then
+        local out=io.open(SavePath.."Frostline-wire.txt","a")
+        if out then out:write(tostring(id),"\n",table.concat(details,"\n"),"\n");out:close() end
     end
     if not changed then return nil,miss end
     local xml=ScriptSerializer:to_custom_xml(data):gsub("<(/?)table","<%1materials")
@@ -138,8 +248,8 @@ local function apply(cam,force)
     local function add(u,i)
         local v=settings[i]
         if not alive(u) then return end
-        if v[6]==1 or v[5]==100 then wanted[u]="hide"
-        elseif v[1]==2 or v[5]>0 then wanted[u]=v[1]..":"..table.concat(v,"_",2,4)..":"..v[5] end
+        if v[6]==1 then wanted[u]="hide"
+        elseif v[1]>1 then wanted[u]=v[1]..":"..table.concat(v,"_",2,4) end
     end
     add(suit,2)
     if not alive(suit) and alive(gloves) then add(cam._unit,2) end
@@ -181,10 +291,14 @@ local function apply(cam,force)
             end
         end
     end
-    cam._details=string.format("Hidden meshes %d    /    Edited models %d    /    Unsupported fades %d",hidden,count,miss)
+    if (settings[1][1]==3 or settings[2][1]==3) and miss>0 then
+        cam._details="Wireframe unavailable on "..miss.." surfaces. Original materials kept."
+        return
+    end
+    cam._details=string.format("Hidden meshes %d    /    Edited models %d    /    Unsupported surfaces %d",hidden,count,miss)
 end
 local row=1
-local function limit() return 2 end
+local function limit() return #names end
 local function close(cam)
     _G.FrostlineDismiss=nil
     if cam._flmouse then
@@ -228,12 +342,12 @@ local function draw(cam)
         txt(x,62,232,title,18,row==i and lime or white,"center")
         hit(x,56,232,34,"row",i)
     end
-    txt(26,104,144,"Finish",16,dim)
+    txt(26,104,80,"Finish",16,dim)
     for i,title in ipairs(names) do
-        local x=178+(i-1)*160
-        box(x,100,154,30,v[1]==i and "354027" or "303035")
-        txt(x,104,154,title,16,v[1]==i and lime or white,"center")
-        hit(x,100,154,30,"mat",i)
+        local x=104+(i-1)*99
+        box(x,100,94,30,v[1]==i and "354027" or "303035")
+        txt(x,104,94,title,16,v[1]==i and lime or white,"center")
+        hit(x,100,94,30,"mat",i)
     end
     txt(26,146,148,"Color",15,dim)
     txt(26,173,148,string.format("#%02X%02X%02X",v[2],v[3],v[4]),18,lime)
@@ -242,7 +356,7 @@ local function draw(cam)
         txt(177,y,30,title,15,c)
         box(209,y+9,230,5,"48484C")
         box(209,y+9,w+1,5,c);box(207+w,y+5,5,13,white)
-        txt(442,y,52,v[idx]..(max==100 and "%" or ""),15,white,"right")
+        txt(442,y,52,tostring(v[idx]),15,white,"right")
         hit(204,y,242,22,"level",idx)
     end
         box(26,207,112,22,string.format("%02X%02X%02X",v[2],v[3],v[4]))
@@ -250,11 +364,9 @@ local function draw(cam)
             local x=178+(i-1)*40
             box(x,144,34,19,c);hit(x,144,34,19,"color",i)
         end
-        bar(165,2,"R","F17578",255)
-        bar(189,3,"G","8BCF86",255)
-        bar(213,4,"B","76AFFB",255)
-    txt(26,237,148,"Transparency",15,dim)
-    bar(237,5,"T",lime,100)
+        bar(171,2,"R","F17578",255)
+        bar(201,3,"G","8BCF86",255)
+        bar(231,4,"B","76AFFB",255)
     box(26,267,140,29,v[6]==1 and "455431" or "303035")
     txt(26,270,140,(row==1 and "No gloves" or "No arms")..(v[6]==1 and "   ON" or "   OFF"),15,white,"center")
     hit(26,267,140,29,"hide")
@@ -263,7 +375,7 @@ local function draw(cam)
         box(x,267,102,29,"303035");txt(x,270,102,n,15,white,"center")
         hit(x,267,102,29,"action",i)
     end
-    txt(24,310,472,"100% hides the slot. Partial fades depend on material support.",15,dim)
+    txt(24,310,472,"Select Wireframe to show this slot. Use the hide button to hide it.",15,dim)
     txt(18,339,488,cam._details or "Original finishes    /    End   Reset all    Esc   Close",14,dim)
 end
 local function edit(cam,k,i)
@@ -271,15 +383,17 @@ local function edit(cam,k,i)
     if k=="close" then return close(cam)
     elseif k=="hide" then
         v[6]=1-v[6]
-        if v[6]==0 and v[5]==100 then v[5]=0 end
+
     elseif k=="row" then row=i
-    elseif k=="mat" then v[1]=i
+    elseif k=="mat" then
+        v[1]=i
+        if i==3 then v[6]=0 end
     elseif k=="color" then
         for n=1,3 do v[n+1]=tonumber(colors[i]:sub(n*2-1,n*2),16) end
         if v[1]==1 then v[1]=2 end
     elseif k=="action" then
         if i==1 then reset(row)
-        elseif i==2 then v[1],v[2],v[3],v[4]=2,255,255,255
+        elseif i==2 then v[1],v[2],v[3],v[4]=math.max(2,v[1]),255,255,255
         else reset(1);reset(2) end
     end
     if k~="row" then save();cam._nextFrost=0 end
@@ -296,8 +410,8 @@ local function open(cam)
     local function slide(x)
         local idx=cam._drag
         local v=settings[row]
-        v[idx]=math.floor(math.max(0,math.min(1,(x-233)/230))*(idx==5 and 100 or 255)+0.5)
-        if idx==5 then v[6]=v[5]==100 and 1 or 0 else v[1]=2 end
+        v[idx]=math.floor(math.max(0,math.min(1,(x-233)/230))*255+0.5)
+        if v[1]==1 then v[1]=2 end
         cam._flRedraw=true
     end
     cam._flmouse=mp:get_id()
@@ -370,7 +484,7 @@ local function tick(cam,t)
     cam._nextFrost=t+1
     local old=cam._details
     local active=false
-    for _,v in ipairs(settings) do if v[1]>1 or v[5]>0 or v[6]==1 then active=true end end
+    for _,v in ipairs(settings) do if v[1]>1 or v[6]==1 then active=true end end
     if not active then
         if cam._frost then clear(cam) end
         cam._details=nil
