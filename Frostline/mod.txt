@@ -1,0 +1,10 @@
+{
+ "name":"Frostline",
+ "description":"First-person gloves and sleeves. F6 in a heist.",
+ "author":"Codex",
+ "version":"2.1.2",
+ "blt_version":2,
+ "hooks":[
+ {"hook_id":"lib/units/cameras/fpcameraplayerbase","script_path":"finish.lua"}
+ ]
+}
