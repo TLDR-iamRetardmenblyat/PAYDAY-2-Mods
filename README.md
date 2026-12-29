@@ -2,7 +2,7 @@
 
 | Mod | Features | Getting started |
 | --- | --- | --- |
-| [Mental Breakdown](#mental-breakdown) | Animated weapon skins | [Download v1.2.1 (base mod only)](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/mental-breakdown.zip) |
+| [Mental Breakdown](#mental-breakdown) | Animated weapon skins | [Download v1.2.1 (base mod only)](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/mental-breakdown.zip) · [Download skin](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/mental-breakdown-skins.zip) |
 | [Sora’s HUD Reborn](Sora%27s%20HUD%20Reborn/) | Personal HUD, custom pictures, damage numbers and enemy health | [Download the full preview ZIP](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Sora-Studio-Native-Full.zip) |
 | [Frostline AIO](#frostline-aio) | Fixed wireframe gloves and sleeves | [Download v2.8.6](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Frostline-AIO-2.8.6.zip) |
 | [Frostline](Frostline/) | Glove and sleeve editor | [Installation and F6 controls](Frostline/README.txt) |
@@ -15,9 +15,9 @@ We share PAYDAY 2 mods and help players get them working. If a mod still doesn�
 
 ## Mental Breakdown
 
-Mental Breakdown adds an **Animated** category for weapon skins. The download above contains the base mod only. The separate skin pack is currently unavailable here.
+Mental Breakdown adds an **Animated** category for weapon skins. The separate skin download includes one skin, Mental Breakdown.
 
-With SuperBLT installed, extract the base mod into `PAYDAY 2/mods/`. Check that `PAYDAY 2/mods/mental-breakdown/mod.txt` exists. If you already have the skin pack, place its `mental-breakdown-skins` folder alongside `mental-breakdown` in `mods/`.
+With SuperBLT installed, extract both ZIPs into `PAYDAY 2/mods/`. Check that `PAYDAY 2/mods/mental-breakdown/mod.txt` exists. The skin file should be at `PAYDAY 2/mods/mental-breakdown-skins/Mental Breakdown/config.json`.
 
 ## Sora’s HUD Studio preview
 
