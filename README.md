@@ -2,11 +2,22 @@
 
 | Mod | Features | Getting started |
 | --- | --- | --- |
+| [Mental Breakdown](#mental-breakdown) | Animated weapon skins | [Download v1.2.1 (base mod only)](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/mental-breakdown.zip) |
 | [Sora’s HUD Reborn](Sora%27s%20HUD%20Reborn/) | Personal HUD, custom pictures, damage numbers and enemy health | [Download the full preview ZIP](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Sora-Studio-Native-Full.zip) |
 | [Frostline AIO](#frostline-aio) | Fixed wireframe gloves and sleeves | [Download v2.8.6](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Frostline-AIO-2.8.6.zip) |
 | [Frostline](Frostline/) | Glove and sleeve editor | [Installation and F6 controls](Frostline/README.txt) |
 | [Legacy View](LegacyView/) | Configurable first-person view | [Installation and settings](LegacyView/README.txt) |
 | [Viewmodel XYZ](ViewmodelXYZ/) | Live position and rotation sliders | [Download v1.2.0](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/ViewmodelXYZ-1.2.0.zip) |
+
+## About us
+
+We share PAYDAY 2 mods and help players get them working. If a mod still doesn’t show up after installation, your skins are missing, or you run into another issue, [join our Discord](https://discord.gg/68wvfdYMHa). Tell us which mod and version you installed, what happened, and what you’ve already tried. A screenshot of your mods folder can help us spot installation issues.
+
+## Mental Breakdown
+
+Mental Breakdown adds an **Animated** category for weapon skins. The download above contains the base mod only. The separate skin pack is currently unavailable here.
+
+With SuperBLT installed, extract the base mod into `PAYDAY 2/mods/`. Check that `PAYDAY 2/mods/mental-breakdown/mod.txt` exists. If you already have the skin pack, place its `mental-breakdown-skins` folder alongside `mental-breakdown` in `mods/`.
 
 ## Sora’s HUD Studio preview
 
