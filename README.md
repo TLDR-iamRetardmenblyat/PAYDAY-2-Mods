@@ -1,5 +1,7 @@
 # PAYDAY 2 mod collection
 
+[Mental Breakdown v1.2.1](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/releases/tag/mental-breakdown-v1.2.1) adds animated weapon skins to PAYDAY 2. Open the release page for both downloads, SuperBLT installation steps and help with missing skins.
+
 | Mod | Features | Getting started |
 | --- | --- | --- |
 | [Mental Breakdown](#mental-breakdown) | Animated weapon skins | [Download v1.2.1 (base mod only)](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/mental-breakdown.zip) · [Download skin](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/mental-breakdown-skins.zip) |
