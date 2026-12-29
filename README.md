@@ -1,8 +1,10 @@
 # PAYDAY 2 mod collection
 
-[Animated weapon skins for PAYDAY 2](https://tldr-iamretardmenblyat.github.io/PAYDAY-2-Mods/) 路 [Mental Breakdown v1.2.1 release](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/releases/tag/mental-breakdown-v1.2.1)
+[Animated weapon skins for PAYDAY 2](https://mental-breakdown-payday-2.fabulouspartridge21.chatgpt.site/) 路 [Mental Breakdown v1.2.1 release](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/releases/tag/mental-breakdown-v1.2.1)
 
-Download both ZIPs below to use the Mental Breakdown skin. The [installation guide](https://tldr-iamretardmenblyat.github.io/PAYDAY-2-Mods/#install) shows the folder layout and how to fix missing skins.
+**[Download Mental Breakdown v1.2.1 with the skin (2.2 MB ZIP)](https://mental-breakdown-payday-2.fabulouspartridge21.chatgpt.site/mental-breakdown-1.2.1-complete.zip)** 路 [Installation guide](https://mental-breakdown-payday-2.fabulouspartridge21.chatgpt.site/#install) 路 [Missing skin?](https://mental-breakdown-payday-2.fabulouspartridge21.chatgpt.site/#help)
+
+The complete ZIP includes both folders. The table also offers the two files separately on GitHub.
 
 | Mod | Features | Getting started |
 | --- | --- | --- |
@@ -23,7 +25,7 @@ We share PAYDAY 2 mods and help players get them working. If a mod still doesn鈥
 The base mod adds an **Animated** category to weapon colors. The separate ZIP contains one skin, **Mental Breakdown**.
 
 1. Close PAYDAY 2 and install [SuperBLT](https://superblt.znix.xyz/) if needed.
-2. Extract both ZIPs into `PAYDAY 2/mods/`. The two folders should sit side by side.
+2. Extract the complete ZIP (or both separate ZIPs) into `PAYDAY 2/mods/`. The two folders should sit side by side.
 3. Start the game, choose a weapon and look for **Mental Breakdown** under **Animated** in weapon colors.
 
 If the skin is missing, check for duplicate folders created during extraction. You should see both files here.
