@@ -8,6 +8,7 @@ Download both ZIPs below to use the Mental Breakdown skin. The [installation gui
 | --- | --- | --- |
 | [Mental Breakdown](#mental-breakdown) | Animated weapon skins | [Download v1.2.1 (base mod only)](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/mental-breakdown.zip) · [Download skin](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/mental-breakdown-skins.zip) |
 | [Sora’s HUD Reborn](Sora%27s%20HUD%20Reborn/) | Personal HUD, custom pictures, damage numbers and enemy health | [Download the full preview ZIP](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Sora-Studio-Native-Full.zip) |
+| [Frostline 2.16.1 Beta](#frostline-2161-beta) | CS2 bare arms and 81 finishes across 11 glove types | [Download the full ZIP](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Frostline-2.16.1-Full-Beta.zip) |
 | [Frostline AIO](#frostline-aio) | Fixed wireframe gloves and sleeves | [Download v2.8.6](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Frostline-AIO-2.8.6.zip) |
 | [Frostline](Frostline/) | Glove and sleeve editor | [Installation and F6 controls](Frostline/README.txt) |
 | [Legacy View](LegacyView/) | Configurable first-person view | [Installation and settings](LegacyView/README.txt) |
@@ -49,6 +50,15 @@ With SuperBLT installed, extract the ViewmodelXYZ folder into `PAYDAY 2/mods/`. 
 Tested in simulation only. Legacy View can also adjust weapon position, so try one at a time. [Controls and installation](ViewmodelXYZ/README.txt)
 
 ![Editor layout preview with sample settings](ViewmodelXYZ-preview.svg)
+
+## Frostline 2.16.1 Beta
+
+[Download the full ZIP](https://github.com/TLDR-iamRetardmenblyat/PAYDAY-2-Mods/raw/refs/heads/main/Downloads/Frostline-2.16.1-Full-Beta.zip) for CS2 bare arms, Carbon + Gloss and wireframe. This beta adjusts the model bounds to help keep hands visible when you move the viewmodel close to the camera. The camera change still needs in-game testing.
+
+1. Install SuperBLT and close PAYDAY 2.
+2. If upgrading, move your old `mods/Frostline` and `assets/mod_overrides/FrostlineWire` folders outside the game.
+3. Extract the ZIP into the PAYDAY 2 folder. Merge both `mods` and `assets` and keep the included cache folder.
+4. Go to **Options → Mod Keybinds** and assign **Frostline - Toggle editor** to **F6** or another free key. Press it during a heist.
 
 ## Frostline AIO
 
